@@ -10,7 +10,7 @@ use std::{
     ops::Deref,
     os::unix::{
         fs::{FileTypeExt, MetadataExt},
-        io::{AsFd, AsRawFd, BorrowedFd, FromRawFd, RawFd},
+        io::{AsFd, AsRawFd, BorrowedFd, FromRawFd},
     },
     path::{Path, PathBuf},
 };
@@ -47,12 +47,6 @@ impl<Direction> Deref for Lines<Direction> {
 impl<Direction> AsFd for Lines<Direction> {
     fn as_fd(&self) -> BorrowedFd<'_> {
         self.file.as_fd()
-    }
-}
-
-impl<Direction> AsRawFd for Lines<Direction> {
-    fn as_raw_fd(&self) -> RawFd {
-        self.file.as_raw_fd()
     }
 }
 
